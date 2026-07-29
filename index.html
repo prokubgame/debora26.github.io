@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Débora Influem 2026 · Painel de Inscrições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   TOKENS DE DESIGN
+   ========================================================================== */
+:root{
+  --wine-900:#210C1B;
+  --wine-800:#2E1425;
+  --wine-700:#3D1A31;
+  --gold:#C6A15B;
+  --gold-soft:#E9D9B4;
+  --blush:#FBF5F0;
+  --card:#FFFFFF;
+  --ink:#2E1425;
+  --muted:#8A7A82;
+  --line:#EDE2DA;
+  --ok:#4F8A5B;
+  --ok-soft:#E4F0E6;
+  --warn:#B98A2B;
+  --warn-soft:#F6EBD6;
+  --danger:#B24B4B;
+  --danger-soft:#F5E3E1;
+  --radius:14px;
+  --shadow:0 10px 30px -14px rgba(46,20,37,0.25);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--blush);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Fraunces',serif;}
+a{color:inherit;}
+::selection{background:var(--gold-soft);}
+
+/* ==========================================================================
+   LAYOUT GERAL
+   ========================================================================== */
+.app{
+  display:grid;
+  grid-template-columns:250px 1fr;
+  min-height:100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  background:linear-gradient(185deg,var(--wine-900),var(--wine-800) 55%,var(--wine-700));
+  color:#F3E7EE;
+  padding:28px 22px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  gap:34px;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{
+  width:42px;height:42px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 70%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:700;color:var(--wine-900);font-size:18px;
+  flex:none;
+}
+.brand-text .eyebrow{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);opacity:.85;
+}
+.brand-text .title{font-family:'Fraunces',serif;font-size:18px;font-weight:600;line-height:1.15;}
+
+.nav-group{display:flex;flex-direction:column;gap:2px;}
+.nav-label{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#C9A9BB;
+  margin:14px 10px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  color:#EADDE5;text-decoration:none;font-size:14.5px;font-weight:500;
+  cursor:pointer;border:1px solid transparent;
+  transition:background .15s ease, border-color .15s ease;
+}
+.nav-item svg{flex:none;opacity:.85;}
+.nav-item:hover{background:rgba(255,255,255,.06);}
+.nav-item.active{
+  background:rgba(198,161,91,.16);
+  border-color:rgba(198,161,91,.4);
+  color:#fff;
+}
+.sidebar-footer{
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-size:12.5px;color:#C9A9BB;
+}
+.sidebar-footer strong{color:#F3E7EE;display:block;font-size:13.5px;margin-bottom:2px;}
+
+/* ---------- MAIN ---------- */
+.main{display:flex;flex-direction:column;min-height:100vh;}
+.topbar{
+  position:relative;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  padding:22px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  overflow:hidden;
+}
+.topbar::after{
+  content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);opacity:.6;pointer-events:none;
+}
+.topbar h1{margin:0;font-size:24px;font-weight:600;position:relative;}
+.topbar p{margin:4px 0 0;color:var(--muted);font-size:13.5px;position:relative;}
+.topbar-right{display:flex;align-items:center;gap:14px;position:relative;}
+.pill{
+  font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;
+  background:var(--ok-soft);color:var(--ok);border:1px solid rgba(79,138,91,.25);
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.pill.pending{background:var(--warn-soft);color:var(--warn);border-color:rgba(185,138,43,.25);}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+.btn:hover{border-color:var(--gold);}
+.btn-primary{background:var(--wine-800);border-color:var(--wine-800);color:#fff;}
+.btn-primary:hover{background:var(--wine-700);}
+
+.content{padding:28px 32px 60px;display:flex;flex-direction:column;gap:26px;}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px;}
+.section-title h2{font-size:18px;margin:0;font-weight:600;}
+.section-title span{font-size:12.5px;color:var(--muted);}
+
+/* ---------- KPI CARDS ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.kpi-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px 22px;border-top:4px solid var(--accent,var(--gold));
+  display:flex;flex-direction:column;gap:8px;
+}
+.kpi-card .kpi-top{display:flex;align-items:center;justify-content:space-between;}
+.kpi-card .kpi-label{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;}
+.kpi-card .kpi-icon{
+  width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:var(--accent-soft,var(--gold-soft));color:var(--accent,#8a6b23);
+}
+.kpi-card .kpi-value{font-family:'Fraunces',serif;font-size:32px;font-weight:600;line-height:1;}
+.kpi-card .kpi-sub{font-size:12.5px;color:var(--muted);}
+
+/* ---------- CHARTS ---------- */
+.charts-row{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;}
+.charts-row.equal{grid-template-columns:1fr 1fr;}
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px 22px 14px;
+}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.card-header h3{margin:0;font-size:15px;font-weight:600;}
+.card-header .muted{font-size:12px;color:var(--muted);}
+.chart-wrap{position:relative;height:260px;}
+.chart-wrap.short{height:220px;}
+
+/* ---------- RESUMO OPERACIONAL ---------- */
+.stat-list{display:flex;flex-direction:column;gap:14px;}
+.stat-row{}
+.stat-row .stat-row-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.stat-row .stat-row-top b{font-weight:600;}
+.bar-track{height:8px;border-radius:999px;background:var(--line);overflow:hidden;display:flex;}
+.bar-fill{height:100%;background:var(--gold);}
+
+/* ---------- TABELA / PESQUISA ---------- */
+.filters{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;
+}
+.search-box{
+  flex:1 1 260px;position:relative;
+}
+.search-box input{
+  width:100%;padding:11px 14px 11px 38px;border-radius:10px;border:1px solid var(--line);
+  font-size:14px;font-family:'Inter',sans-serif;background:#FCFAF8;
+}
+.search-box input:focus{outline:none;border-color:var(--gold);background:#fff;}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5;}
+select{
+  padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;
+  background:#FCFAF8;font-family:'Inter',sans-serif;color:var(--ink);
+}
+select:focus{outline:none;border-color:var(--gold);}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+thead th{
+  text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+tbody tr:hover{background:#FBF6F1;}
+.table-scroll{overflow-x:auto;}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;white-space:nowrap;
+}
+.badge.ok{background:var(--ok-soft);color:var(--ok);}
+.badge.pending{background:var(--warn-soft);color:var(--warn);}
+.badge.cancelled{background:var(--danger-soft);color:var(--danger);}
+.name-cell{font-weight:600;}
+.table-footer{
+  display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--muted);
+}
+.pager{display:flex;gap:6px;}
+.pager button{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;
+}
+.pager button.active{background:var(--wine-800);border-color:var(--wine-800);color:#fff;}
+.pager button:disabled{opacity:.35;cursor:not-allowed;}
+
+/* ---------- ESTADOS: carregando / erro ---------- */
+.state-banner{
+  display:flex;align-items:center;gap:14px;background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:18px 22px;font-size:13.5px;color:var(--muted);
+}
+.state-banner.error{border-color:rgba(178,75,75,.4);background:var(--danger-soft);color:var(--danger);}
+.spinner{
+  width:18px;height:18px;border-radius:50%;border:2.5px solid var(--gold-soft);border-top-color:var(--gold);
+  animation:spin .8s linear infinite;flex:none;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.file-fallback{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.file-fallback input{display:none;}
+.hidden{display:none !important;}
+
+footer.legal{padding:0 32px 30px;color:var(--muted);font-size:12px;}
+
+@media (max-width: 1100px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .charts-row, .charts-row.equal{grid-template-columns:1fr;}
+}
+@media (max-width: 780px){
+  .app{grid-template-columns:1fr;}
+  .sidebar{position:relative;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:16px 18px;gap:16px;}
+  .sidebar-footer{display:none;}
+  .nav-group{flex-direction:row;}
+  .nav-label{display:none;}
+  .kpi-grid{grid-template-columns:1fr;}
+  .content{padding:20px 16px 40px;}
+  .topbar{padding:18px 20px;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ======================= SIDEBAR ======================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">D</div>
+      <div class="brand-text">
+        <div class="eyebrow">Painel do evento</div>
+        <div class="title">Débora Influem<br>2026</div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Principal</div>
+      <a class="nav-item active" data-target="painel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Painel geral
+      </a>
+      <a class="nav-item" data-target="pesquisa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Pesquisar inscritas
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Sobre os dados</div>
+      <a class="nav-item" id="nav-sobre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Fonte da planilha
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Última atualização</strong>
+      <span id="lastUpdated">carregando…</span>
+    </div>
+  </aside>
+
+  <!-- ======================= MAIN ======================= -->
+  <div class="main">
+
+    <div class="topbar">
+      <div>
+        <h1>Painel de inscrições</h1>
+        <p>Débora Influem 2026 · dados carregados diretamente da sua planilha</p>
+      </div>
+      <div class="topbar-right">
+        <span class="pill" id="pillTotal"><span class="dot"></span> carregando…</span>
+        <div class="file-fallback">
+          <button class="btn" id="btnUpload">Carregar planilha manualmente</button>
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- estado de carregamento / erro -->
+      <div class="state-banner" id="stateBanner">
+        <div class="spinner"></div>
+        <div id="stateText">Carregando dados da planilha configurada em <code>CONFIG.DATA_URL</code>…</div>
+      </div>
+
+      <div id="dashboardBody" class="hidden" style="display:flex;flex-direction:column;gap:26px;">
+
+        <!-- ================= KPIs ================= -->
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--accent:#C6A15B;--accent-soft:#F6EEDC;">
+            <div class="kpi-top">
+              <span class="kpi-label">Inscritas confirmadas</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiTotal">–</div>
+            <div class="kpi-sub" id="kpiTotalSub">de – inscrições recebidas</div>
+          </div>
+
+          <div class="kpi-card" style="--accent:#4F8A5B;--accent-soft:#E4F0E6;">
+            <div class="kpi-top">
+              <span class="kpi-label">Receita confirmada</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiReceita">–</div>
+            <div class="kpi-sub" id="kpiTicket">ticket médio –</div>
+          </div>
+
+          <div class="kpi-card" style="--accent:#7A3B5E;--accent-soft:#F1E1EB;">
+            <div class="kpi-top">
+              <span class="kpi-label">NPS do evento</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiNps">–</div>
+            <div class="kpi-sub" id="kpiNpsSub">promotoras vs. detratoras</div>
+          </div>
+
+          <div class="kpi-card" style="--accent:#B24B4B;--accent-soft:#F5E3E1;">
+            <div class="kpi-top">
+              <span class="kpi-label">Estiveram no Dorcas 25</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiDorcas">–</div>
+            <div class="kpi-sub" id="kpiDorcasSub">– inscritas já participaram</div>
+          </div>
+        </div>
+
+        <!-- ================= GRÁFICOS ================= -->
+        <div class="charts-row">
+          <div class="card">
+            <div class="card-header">
+              <h3>Inscrições ao longo do tempo</h3>
+              <span class="muted">acumulado por dia</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chartTimeline"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Estado civil</h3>
+              <span class="muted">das inscritas</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chartEstadoCivil"></canvas></div>
+          </div>
+        </div>
+
+        <div class="charts-row equal">
+          <div class="card">
+            <div class="card-header">
+              <h3>Cidades</h3>
+              <span class="muted">top cidades de origem</span>
+            </div>
+            <div class="chart-wrap short"><canvas id="chartCidades"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Campus / igreja</h3>
+              <span class="muted">top campi OBPC informados</span>
+            </div>
+            <div class="chart-wrap short"><canvas id="chartCampus"></canvas></div>
+          </div>
+        </div>
+
+        <!-- ================= RESUMO OPERACIONAL ================= -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Resumo operacional</h3>
+            <span class="muted">status e forma de pagamento</span>
+          </div>
+          <div class="charts-row equal" style="gap:32px;">
+            <div class="stat-list" id="statusStats"></div>
+            <div class="stat-list" id="paymentStats"></div>
+          </div>
+        </div>
+
+        <!-- ================= PESQUISA / TABELA ================= -->
+        <div class="card" id="pesquisa">
+          <div class="section-title">
+            <h2>Pesquisar inscritas</h2>
+            <span id="tableCount">–</span>
+          </div>
+          <div class="filters" style="margin-top:14px;">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchInput" placeholder="Pesquisar por nome…">
+            </div>
+            <select id="filterCidade"><option value="">Todas as cidades</option></select>
+            <select id="filterCampus"><option value="">Todos os campi</option></select>
+            <select id="filterStatus">
+              <option value="">Todos os status</option>
+              <option value="ok">Confirmada</option>
+              <option value="pending">Pendente</option>
+              <option value="cancelled">Cancelada</option>
+            </select>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Cidade</th>
+                  <th>Estado civil</th>
+                  <th>Campus / igreja</th>
+                  <th>Status</th>
+                  <th>Pagamento</th>
+                  <th>Valor</th>
+                  <th>Dorcas 25</th>
+                  <th>NPS</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="pageInfo">–</span>
+            <div class="pager" id="pager"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="legal">
+      Painel gerado para o evento Débora Influem 2026 · os dados exibidos vêm da planilha configurada em <code>CONFIG.DATA_URL</code>, dentro do arquivo <code>index.html</code>.
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+/* ============================================================================
+   CONFIGURAÇÃO DA FONTE DE DADOS
+   ============================================================================
+   Quando você publicar este projeto no GitHub Pages, esta página carrega os
+   dados da sua planilha automaticamente a partir do endereço abaixo.
+
+   OPÇÃO 1 (recomendada): coloque o arquivo da planilha dentro do próprio
+   repositório — por exemplo em "dados/inscricoes.xlsx" — e aponte DATA_URL
+   para esse caminho relativo. Um exemplo já vem incluído nesta pasta.
+
+   OPÇÃO 2: publique sua planilha do Google Sheets na web
+   (Arquivo > Compartilhar > Publicar na Web > formato CSV) e cole aqui o
+   link gerado (algo como "https://docs.google.com/.../pub?output=csv").
+
+   SHEET_NAME deve ser o nome exato da aba que contém a lista de inscritas
+   (só é usado quando DATA_URL aponta para um arquivo .xlsx/.xls; para CSV
+   é ignorado). Se o nome da aba mudar na sua planilha, atualize aqui.
+   ============================================================================ */
+const CONFIG = {
+  DATA_URL: "dados/inscricoes.xlsx",              // <-- COLOQUE AQUI o link ou caminho da sua planilha
+  SHEET_NAME: "debora-influem-2026 - inscricoe",   // <-- nome da aba com os dados de inscrição
+};
+
+/* ============================================================================
+   LEITURA E NORMALIZAÇÃO DOS DADOS
+   ============================================================================ */
+function stripAccents(s){
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function normHeader(h){
+  return stripAccents(h).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// mapeia várias formas possíveis do cabeçalho para uma chave interna estável
+const HEADER_RULES = [
+  ["nome", "nome"],
+  ["status", "status"],
+  ["cancelada", "cancelada"],
+  ["data da inscricao", "dataInscricao"],
+  ["valor", "valor"],
+  ["categoria", "categoria"],
+  ["forma de pagamento", "formaPagamento"],
+  ["quantidade de parcelas", "parcelas"],
+  ["estado civil", "estadoCivil"],
+  ["estado", "estado"],
+  ["cidade", "cidade"],
+  ["sexo", "sexo"],
+  ["data de nascimento", "dataNascimento"],
+  ["dorcas", "dorcas25"],
+  ["recomendar", "nps"],
+  ["probabilidade", "nps"],
+  ["obpc", "campus"],
+  ["denominacao", "outraDenominacao"],
+];
+
+function mapHeaders(rawHeaders){
+  const map = {};
+  rawHeaders.forEach(raw => {
+    const n = normHeader(raw);
+    let matched = null;
+    for(const [needle, key] of HEADER_RULES){
+      if(n.includes(needle)){ matched = key; break; }
+    }
+    map[raw] = matched;
+  });
+  return map;
+}
+
+function excelDateToJS(v){
+  if(v instanceof Date) return v;
+  if(typeof v === "number"){
+    // número serial do Excel
+    const epoch = new Date(Date.UTC(1899, 11, 30));
+    return new Date(epoch.getTime() + v * 86400000);
+  }
+  if(typeof v === "string" && v.trim()){
+    const d = new Date(v);
+    if(!isNaN(d)) return d;
+  }
+  return null;
+}
+
+function normalizeCity(c){
+  if(!c) return "Não informado";
+  let s = String(c).trim().replace(/\s+/g, " ");
+  s = s.replace(/\bsp\b/i, "").trim();
+  return s.split(" ").map(w => w.length ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w).join(" ");
+}
+
+function parseRows(rawRows){
+  if(!rawRows.length) return [];
+  const headerMap = mapHeaders(Object.keys(rawRows[0]));
+  return rawRows.map(raw => {
+    const row = {};
+    Object.entries(raw).forEach(([k, v]) => {
+      const key = headerMap[k];
+      if(key) row[key] = v;
+    });
+
+    const statusRaw = stripAccents(row.status || "").toLowerCase().trim();
+    const canceladaRaw = stripAccents(row.cancelada || "").toLowerCase().trim();
+    const isCancelled = canceladaRaw === "sim";
+    const isPending = statusRaw !== "ok";
+    let statusClass = "ok";
+    if(isCancelled) statusClass = "cancelled";
+    else if(isPending) statusClass = "pending";
+
+    const npsRaw = row.nps;
+    const npsNum = (npsRaw === undefined || npsRaw === null || npsRaw === "") ? null : Number(npsRaw);
+
+    const birth = excelDateToJS(row.dataNascimento);
+    let age = null;
+    if(birth){
+      const today = new Date();
+      age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if(m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+    }
+
+    return {
+      nome: (row.nome || "Sem nome").toString().trim(),
+      statusClass,
+      statusLabel: statusClass === "ok" ? "Confirmada" : statusClass === "pending" ? "Pendente" : "Cancelada",
+      dataInscricao: excelDateToJS(row.dataInscricao),
+      valor: row.valor === undefined || row.valor === "" ? null : Number(row.valor),
+      formaPagamento: (row.formaPagamento || "Não informado").toString().trim() || "Não informado",
+      cidade: normalizeCity(row.cidade),
+      estadoCivil: (row.estadoCivil || "Não informado").toString().trim() || "Não informado",
+      sexo: (row.sexo || "").toString().trim(),
+      dataNascimento: birth,
+      idade: age,
+      dorcas25: stripAccents(row.dorcas25 || "").toLowerCase().trim() === "sim",
+      nps: (npsNum === null || isNaN(npsNum)) ? null : npsNum,
+      campus: (row.campus || "").toString().trim(),
+      outraDenominacao: (row.outraDenominacao || "").toString().trim(),
+    };
+  });
+}
+
+/* ============================================================================
+   CARREGAMENTO
+   ============================================================================ */
+let ALL_ROWS = [];
+let currentPage = 1;
+const PAGE_SIZE = 12;
+const PALETTE = ["#C6A15B", "#7A3B5E", "#4F8A5B", "#B24B4B", "#3D6E8F", "#8A6B23", "#5E4B7A", "#2E1425"];
+
+const stateBanner = document.getElementById("stateBanner");
+const stateText = document.getElementById("stateText");
+const dashboardBody = document.getElementById("dashboardBody");
+
+function showError(msg){
+  stateBanner.classList.add("error");
+  stateBanner.querySelector(".spinner")?.remove();
+  stateText.innerHTML = msg;
+}
+
+async function loadFromUrl(url){
+  const res = await fetch(url, { cache: "no-store" });
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  const buf = await res.arrayBuffer();
+  return parseWorkbookBuffer(buf);
+}
+
+function parseWorkbookBuffer(buf){
+  const wb = XLSX.read(buf, { type: "array", cellDates: true });
+  let sheetName = wb.SheetNames.includes(CONFIG.SHEET_NAME) ? CONFIG.SHEET_NAME : null;
+  if(!sheetName){
+    // procura uma aba visível que tenha uma coluna parecida com "Nome"
+    sheetName = wb.SheetNames.find(name => {
+      const ws = wb.Sheets[name];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+      return rows.length && Object.keys(rows[0]).some(h => normHeader(h) === "nome");
+    }) || wb.SheetNames[0];
+  }
+  const ws = wb.Sheets[sheetName];
+  const raw = XLSX.utils.sheet_to_json(ws, { defval: "" });
+  return parseRows(raw);
+}
+
+function handleFile(file){
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      ALL_ROWS = parseWorkbookBuffer(e.target.result);
+      onDataReady();
+    }catch(err){
+      showError("Não foi possível ler o arquivo enviado. Detalhe: " + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+document.getElementById("btnUpload").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", e => {
+  if(e.target.files[0]) handleFile(e.target.files[0]);
+});
+
+(async function init(){
+  try{
+    ALL_ROWS = await loadFromUrl(CONFIG.DATA_URL);
+    onDataReady();
+  }catch(err){
+    showError(
+      "Não consegui carregar a planilha em <code>" + CONFIG.DATA_URL + "</code>. " +
+      "Verifique se o arquivo está no repositório nesse caminho, ou se o link publicado do Google Sheets está correto e acessível. " +
+      "Detalhe técnico: " + err.message +
+      "<br><br>Enquanto isso, você pode usar o botão <b>“Carregar planilha manualmente”</b> no topo da página para testar com um arquivo do seu computador."
+    );
+  }
+})();
+
+/* ============================================================================
+   RENDERIZAÇÃO
+   ============================================================================ */
+function onDataReady(){
+  stateBanner.classList.add("hidden");
+  dashboardBody.classList.remove("hidden");
+  document.getElementById("lastUpdated").textContent = new Date().toLocaleString("pt-BR");
+
+  renderKPIs();
+  renderCharts();
+  renderOperational();
+  setupFilters();
+  renderTable();
+}
+
+const fmtMoney = v => v === null || isNaN(v) ? "—" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmtDate = d => d ? d.toLocaleDateString("pt-BR") : "—";
+
+function renderKPIs(){
+  const total = ALL_ROWS.length;
+  const confirmed = ALL_ROWS.filter(r => r.statusClass === "ok");
+  const revenue = confirmed.reduce((s, r) => s + (r.valor || 0), 0);
+  const ticket = confirmed.length ? revenue / confirmed.length : 0;
+
+  document.getElementById("kpiTotal").textContent = confirmed.length;
+  document.getElementById("kpiTotalSub").textContent = `de ${total} inscrições recebidas`;
+  document.getElementById("pillTotal").innerHTML = `<span class="dot"></span> ${confirmed.length} confirmadas`;
+
+  document.getElementById("kpiReceita").textContent = fmtMoney(revenue);
+  document.getElementById("kpiTicket").textContent = "ticket médio " + fmtMoney(ticket);
+
+  const npsValues = ALL_ROWS.map(r => r.nps).filter(v => v !== null);
+  if(npsValues.length){
+    const promoters = npsValues.filter(v => v >= 9).length;
+    const detractors = npsValues.filter(v => v <= 6).length;
+    const nps = Math.round(((promoters - detractors) / npsValues.length) * 100);
+    document.getElementById("kpiNps").textContent = nps;
+    document.getElementById("kpiNpsSub").textContent = `${promoters} promotoras · ${detractors} detratoras de ${npsValues.length}`;
+  }else{
+    document.getElementById("kpiNps").textContent = "—";
+    document.getElementById("kpiNpsSub").textContent = "sem respostas registradas";
+  }
+
+  const dorcasCount = ALL_ROWS.filter(r => r.dorcas25).length;
+  const dorcasPct = total ? Math.round((dorcasCount / total) * 100) : 0;
+  document.getElementById("kpiDorcas").textContent = dorcasPct + "%";
+  document.getElementById("kpiDorcasSub").textContent = `${dorcasCount} de ${total} inscritas já participaram`;
+}
+
+function groupCount(rows, key){
+  const map = {};
+  rows.forEach(r => {
+    const v = (r[key] && String(r[key]).trim()) || "Não informado";
+    map[v] = (map[v] || 0) + 1;
+  });
+  return map;
+}
+
+function topEntries(map, n){
+  const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+  if(entries.length <= n) return entries;
+  const top = entries.slice(0, n);
+  const restTotal = entries.slice(n).reduce((s, [, v]) => s + v, 0);
+  top.push(["Outras", restTotal]);
+  return top;
+}
+
+let charts = {};
+function renderCharts(){
+  Object.values(charts).forEach(c => c.destroy());
+  charts = {};
+
+  // ---- timeline (acumulado por dia) ----
+  const byDay = {};
+  ALL_ROWS.filter(r => r.dataInscricao).forEach(r => {
+    const key = r.dataInscricao.toISOString().slice(0, 10);
+    byDay[key] = (byDay[key] || 0) + 1;
+  });
+  const days = Object.keys(byDay).sort();
+  let running = 0;
+  const cumulative = days.map(d => (running += byDay[d]));
+
+  charts.timeline = new Chart(document.getElementById("chartTimeline"), {
+    type: "line",
+    data: {
+      labels: days.map(d => new Date(d + "T00:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })),
+      datasets: [{
+        label: "Inscrições acumuladas",
+        data: cumulative,
+        borderColor: "#7A3B5E",
+        backgroundColor: "rgba(122,59,94,0.12)",
+        fill: true,
+        tension: 0.35,
+        pointRadius: 0,
+        borderWidth: 2.5,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { size: 11 } } },
+        y: { grid: { color: "#F1E7DD" }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // ---- estado civil (donut) ----
+  const ecMap = groupCount(ALL_ROWS, "estadoCivil");
+  const ecEntries = Object.entries(ecMap).sort((a, b) => b[1] - a[1]);
+  charts.estadoCivil = new Chart(document.getElementById("chartEstadoCivil"), {
+    type: "doughnut",
+    data: {
+      labels: ecEntries.map(e => e[0]),
+      datasets: [{ data: ecEntries.map(e => e[1]), backgroundColor: PALETTE, borderWidth: 2, borderColor: "#fff" }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: "62%",
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } }
+    }
+  });
+
+  // ---- cidades (bar) ----
+  const cityMap = groupCount(ALL_ROWS, "cidade");
+  const cityTop = topEntries(cityMap, 6);
+  charts.cidades = new Chart(document.getElementById("chartCidades"), {
+    type: "bar",
+    data: {
+      labels: cityTop.map(e => e[0]),
+      datasets: [{ data: cityTop.map(e => e[1]), backgroundColor: "#C6A15B", borderRadius: 6, maxBarThickness: 28 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: "y",
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: "#F1E7DD" } }, y: { grid: { display: false } } }
+    }
+  });
+
+  // ---- campus (bar) ----
+  const campusMap = groupCount(ALL_ROWS.filter(r => r.campus), "campus");
+  const campusTop = topEntries(campusMap, 6);
+  charts.campus = new Chart(document.getElementById("chartCampus"), {
+    type: "bar",
+    data: {
+      labels: campusTop.map(e => e[0]),
+      datasets: [{ data: campusTop.map(e => e[1]), backgroundColor: "#4F8A5B", borderRadius: 6, maxBarThickness: 28 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: "y",
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: "#F1E7DD" } }, y: { grid: { display: false } } }
+    }
+  });
+}
+
+function renderOperational(){
+  const total = ALL_ROWS.length || 1;
+  const statusMap = { ok: 0, pending: 0, cancelled: 0 };
+  ALL_ROWS.forEach(r => statusMap[r.statusClass]++);
+  const statusLabels = { ok: "Confirmadas", pending: "Pendentes", cancelled: "Canceladas" };
+  const statusColors = { ok: "var(--ok)", pending: "var(--warn)", cancelled: "var(--danger)" };
+
+  const statusEl = document.getElementById("statusStats");
+  statusEl.innerHTML = "";
+  Object.entries(statusMap).forEach(([k, v]) => {
+    const pct = Math.round((v / total) * 100);
+    statusEl.innerHTML += `
+      <div class="stat-row">
+        <div class="stat-row-top"><span>${statusLabels[k]}</span><b>${v} · ${pct}%</b></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${statusColors[k]}"></div></div>
+      </div>`;
+  });
+
+  const payMap = groupCount(ALL_ROWS, "formaPagamento");
+  const payEl = document.getElementById("paymentStats");
+  payEl.innerHTML = "";
+  Object.entries(payMap).sort((a, b) => b[1] - a[1]).forEach(([k, v], i) => {
+    const pct = Math.round((v / total) * 100);
+    payEl.innerHTML += `
+      <div class="stat-row">
+        <div class="stat-row-top"><span>${k}</span><b>${v} · ${pct}%</b></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${PALETTE[i % PALETTE.length]}"></div></div>
+      </div>`;
+  });
+}
+
+/* ============================================================================
+   PESQUISA / TABELA
+   ============================================================================ */
+function setupFilters(){
+  const cidadeSel = document.getElementById("filterCidade");
+  const campusSel = document.getElementById("filterCampus");
+  const cities = [...new Set(ALL_ROWS.map(r => r.cidade))].sort();
+  const campi = [...new Set(ALL_ROWS.map(r => r.campus).filter(Boolean))].sort();
+  cities.forEach(c => cidadeSel.innerHTML += `<option value="${c}">${c}</option>`);
+  campi.forEach(c => campusSel.innerHTML += `<option value="${c}">${c}</option>`);
+
+  document.getElementById("searchInput").addEventListener("input", () => { currentPage = 1; renderTable(); });
+  cidadeSel.addEventListener("change", () => { currentPage = 1; renderTable(); });
+  campusSel.addEventListener("change", () => { currentPage = 1; renderTable(); });
+  document.getElementById("filterStatus").addEventListener("change", () => { currentPage = 1; renderTable(); });
+}
+
+function getFilteredRows(){
+  const q = stripAccents(document.getElementById("searchInput").value).toLowerCase().trim();
+  const cidade = document.getElementById("filterCidade").value;
+  const campus = document.getElementById("filterCampus").value;
+  const status = document.getElementById("filterStatus").value;
+
+  return ALL_ROWS.filter(r => {
+    if(q && !stripAccents(r.nome).toLowerCase().includes(q)) return false;
+    if(cidade && r.cidade !== cidade) return false;
+    if(campus && r.campus !== campus) return false;
+    if(status && r.statusClass !== status) return false;
+    return true;
+  });
+}
+
+function renderTable(){
+  const rows = getFilteredRows();
+  document.getElementById("tableCount").textContent = `${rows.length} inscrita${rows.length === 1 ? "" : "s"} encontrada${rows.length === 1 ? "" : "s"}`;
+
+  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  currentPage = Math.min(currentPage, totalPages);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageRows = rows.slice(start, start + PAGE_SIZE);
+
+  const tbody = document.getElementById("tableBody");
+  if(!pageRows.length){
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:28px;">Nenhuma inscrita encontrada com esses filtros.</td></tr>`;
+  }else{
+    tbody.innerHTML = pageRows.map(r => `
+      <tr>
+        <td class="name-cell">${r.nome}</td>
+        <td>${r.cidade}</td>
+        <td>${r.estadoCivil}</td>
+        <td>${r.campus || r.outraDenominacao || "—"}</td>
+        <td><span class="badge ${r.statusClass}">${r.statusLabel}</span></td>
+        <td>${r.formaPagamento}</td>
+        <td>${fmtMoney(r.valor)}</td>
+        <td>${r.dorcas25 ? "Sim" : "Não"}</td>
+        <td>${r.nps === null ? "—" : r.nps}</td>
+      </tr>`).join("");
+  }
+
+  document.getElementById("pageInfo").textContent = `Página ${currentPage} de ${totalPages}`;
+  const pager = document.getElementById("pager");
+  pager.innerHTML = "";
+  const prev = document.createElement("button");
+  prev.textContent = "‹";
+  prev.disabled = currentPage === 1;
+  prev.onclick = () => { currentPage--; renderTable(); };
+  pager.appendChild(prev);
+
+  for(let p = 1; p <= totalPages; p++){
+    if(totalPages > 7 && p !== 1 && p !== totalPages && Math.abs(p - currentPage) > 1){
+      if(p === 2 || p === totalPages - 1){
+        const dots = document.createElement("span");
+        dots.textContent = "…";
+        dots.style.padding = "0 4px";
+        pager.appendChild(dots);
+      }
+      continue;
+    }
+    const btn = document.createElement("button");
+    btn.textContent = p;
+    if(p === currentPage) btn.classList.add("active");
+    btn.onclick = () => { currentPage = p; renderTable(); };
+    pager.appendChild(btn);
+  }
+
+  const next = document.createElement("button");
+  next.textContent = "›";
+  next.disabled = currentPage === totalPages;
+  next.onclick = () => { currentPage++; renderTable(); };
+  pager.appendChild(next);
+}
+
+/* navegação lateral simples (rolagem até a seção) */
+document.querySelectorAll(".nav-item[data-target]").forEach(item => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+    item.classList.add("active");
+    const target = item.dataset.target === "pesquisa" ? document.getElementById("pesquisa") : document.querySelector(".content");
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+document.getElementById("nav-sobre").addEventListener("click", () => {
+  alert("Esta página lê os dados diretamente do arquivo configurado em CONFIG.DATA_URL, no topo do <script> do index.html.\n\nCaminho atual: " + CONFIG.DATA_URL + "\nAba usada: " + CONFIG.SHEET_NAME + "\n\nPara usar sua própria planilha, substitua o arquivo em /dados ou aponte DATA_URL para o link publicado do Google Sheets.");
+});
+</script>
+</body>
+</html>
