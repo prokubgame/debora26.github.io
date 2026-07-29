@@ -50,6 +50,20 @@ Sempre que você atualizar o arquivo `dados/inscricoes.xlsx` no repositório
 publicado reflete os novos dados automaticamente — não é preciso mexer no
 código de novo.
 
+## Por que a pré-visualização aqui no chat mostra "dados de exemplo"
+
+Dentro do chat, a prévia do `index.html` roda isolada, sem um servidor de
+verdade por trás — então a busca por `dados/inscricoes.xlsx` falha e a
+página automaticamente usa uma cópia dos dados atuais que ficou **guardada
+dentro do próprio arquivo** (bloco `EMBEDDED_SAMPLE_ROWS`, logo abaixo do
+`CONFIG`), só para a demonstração não ficar vazia. Isso é esperado e não
+precisa de nenhuma correção.
+
+Depois de publicar no GitHub Pages com `dados/inscricoes.xlsx` no lugar
+certo, a página passa a buscar o arquivo de verdade primeiro — os dados de
+exemplo só voltam a aparecer se, por algum motivo, o arquivo real não for
+encontrado (e nesse caso um aviso amarelo aparece no topo avisando disso).
+
 ## Atualizar os dados sem editar código
 
 No topo da página existe o botão **"Carregar planilha manualmente"**, que
